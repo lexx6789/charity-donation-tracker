@@ -43,7 +43,10 @@ if page == "Add Record":
         st.success("Donation added")
 elif page == "View Records":
     rows = call("GET", "/donations")
-    st.dataframe(rows) if rows else st.info("No records yet")
+        if rows:
+        st.dataframe(rows)
+    else:
+        st.info("No records yet")
 elif page == "Update / Delete":
     rows = call("GET", "/donations")
     if not rows:
